@@ -51,7 +51,7 @@ export default function Projects() {
 						</a>
 					</div>
 				</div>
-				<div className='project-sub' id='self-help-diary'>
+				{/* <div className='project-sub' id='self-help-diary'>
 					<h4>Self Help Diary</h4>
 					<p>First React project to learn the fundamentals of React</p>
 					<div className='view-projects'>
@@ -67,11 +67,11 @@ export default function Projects() {
 							<img src={github_Logo} />
 						</a>
 					</div>
-				</div>
+				</div> */}
 				<div className='project-sub' id='bite-knights'>
 					<h4>Bite Knights</h4>
 					<p>
-						A fully fledged commerce website to order items,suggest menu,etc.
+						A fully fledged commerce website to order items,suggest menu,etc in Pure HTML & CSS.
 					</p>
 					<div className='view-projects'>
                         <a
