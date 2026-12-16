@@ -16,9 +16,9 @@ export default function AboutMe() {
 					</p>
 					<br />
 					<p>
-						I'm currently focused on Competitive Programming while making my way
-						into Backend Development and AI, with the goal of building
-						intelligent, scalable systems.
+						I'm currently focused on Competitive Programming, Backend
+						Engineering, and AI systems—building scalable full-stack apps and
+						low-level tools.
 					</p>
 					<br />
 					<p>

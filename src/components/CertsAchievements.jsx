@@ -2,8 +2,13 @@ export default function CertsAchievements() {
 	return (
 		<div class='cert-achievements'>
 			<fieldset>
-				<h3>Certification & Acheivements</h3>
+				<h3>Certifications & Acheivements</h3>
+				
 				<ul>
+					<li>
+						<h4>Squid Game CP Contest</h4>
+						<p>Placed 1st in a team-based competitive programming contest focused on rapid problem-solving along with physical games.</p>
+					</li>
 					<li>
 						<h4>Quick Snatch 2.0</h4>
 						<a href='https://www.linkedin.com/feed/update/urn:li:activity:7432986006993420288/'>

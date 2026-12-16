@@ -21,7 +21,7 @@ export default function Education(){
             <h4>Abhinav Public School CBSE</h4>
             <h5>Class XIIth</h5>
             <h6 className="dur">2023-2025</h6>
-            <h6 className="grade">Scored 84.4</h6>
+            <h6 className="grade">Scored 84.4%</h6>
         </div>
         </div>
         <div className="education-sub" id="matriculation">
@@ -29,7 +29,7 @@ export default function Education(){
             <div className="details"><h4>St.Arnold's Central School CBSE</h4>
             <h5>Class Xth</h5>
             <h6 className="dur">2014-2023</h6>
-            <h6 className="grade">Scored 88.8 %</h6>
+            <h6 className="grade">Scored 88.8%</h6>
         </div>
         </div>
         </fieldset>

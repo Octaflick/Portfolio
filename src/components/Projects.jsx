@@ -1,4 +1,5 @@
 import github_Logo from "../assets/github.svg";
+import npmLogo from "../assets/npm.svg"
 
 export default function Projects() {
 	return (
@@ -7,7 +8,7 @@ export default function Projects() {
 				<h3>Projects</h3>
 				<div className='project-sub' id='textpress'>
 					<h4>TextPress <strong>(WIP)</strong></h4>
-					<p>A CLI-based file compression tool built with Python, supporting Huffman coding and LZ78 dictionary compression.</p>
+					<p>A CLI-based file compression tool built with Python & C++, using hybrid of Huffman coding and LZ78 dictionary compression.</p>
 					<div className='view-projects'>
 						<a
 							className='project-link-github'
@@ -15,10 +16,16 @@ export default function Projects() {
 							View on Github
 							<img src={github_Logo} />
 						</a>
+						<a
+							className='project-link-github'
+							href='https://www.npmjs.com/package/textpress-wasm'>
+							View on npm
+							<img src={npmLogo} />
+						</a>
 					</div>
 				</div>
-                <div className='project-sub' id='reactified-portfolio'>
-					<h4>Reactified Portfolio <strong>(WIP)</strong></h4>
+                {/* <div className='project-sub' id='reactified-portfolio'>
+					<h4>Reactified Portfolio</h4>
 					<p>Turned my pure HTML & CSS Portfolio to a React based webpage. Plans to make it immersive and interactive.</p>
 					<div className='view-projects'>
 						<a
@@ -29,6 +36,23 @@ export default function Projects() {
 						<a
 							className='project-link-github'
 							href='https://github.com/Octaflick/Portfolio'>
+							View on Github
+							<img src={github_Logo} />
+						</a>
+					</div>
+				</div> */}
+				<div className='project-sub' id='campus-overflow'>
+					<h4>Campus Overflow</h4>
+					<p>A StackOverflow clone made as a group project. Served as an source of learning React</p>
+					<div className='view-projects'>
+						<a
+							className='project-link-live'
+							href='https://campus-overflow.vercel.app/'>
+							View Live 
+						</a>
+						<a
+							className='project-link-github'
+							href='https://github.com/Octaflick/CampusOverflow'>
 							View on Github
 							<img src={github_Logo} />
 						</a>
