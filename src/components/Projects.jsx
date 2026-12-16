@@ -24,23 +24,6 @@ export default function Projects() {
 						</a>
 					</div>
 				</div>
-                {/* <div className='project-sub' id='reactified-portfolio'>
-					<h4>Reactified Portfolio</h4>
-					<p>Turned my pure HTML & CSS Portfolio to a React based webpage. Plans to make it immersive and interactive.</p>
-					<div className='view-projects'>
-						<a
-							className='project-link-live'
-							href='https://portfolio-vedanttapkir.vercel.app/'>
-							View Live 
-						</a>
-						<a
-							className='project-link-github'
-							href='https://github.com/Octaflick/Portfolio'>
-							View on Github
-							<img src={github_Logo} />
-						</a>
-					</div>
-				</div> */}
 				<div className='project-sub' id='campus-overflow'>
 					<h4>Campus Overflow</h4>
 					<p>A StackOverflow clone made as a group project. Served as an source of learning React</p>
@@ -70,37 +53,6 @@ export default function Projects() {
 						<a
 							className='project-link-github'
 							href='https://github.com/AbnormalPilot/truthify'>
-							View on Github
-							<img src={github_Logo} />
-						</a>
-					</div>
-				</div>
-				{/* <div className='project-sub' id='self-help-diary'>
-					<h4>Self Help Diary</h4>
-					<p>First React project to learn the fundamentals of React</p>
-					<div className='view-projects'>
-						<a
-							className='project-link-live'
-							href='https://self-help-diary.vercel.app'>
-							View Live 
-						</a>
-						<a
-							className='project-link-github'
-							href='https://github.com/Octaflick/self-help-diary'>
-							View on Github
-							<img src={github_Logo} />
-						</a>
-					</div>
-				</div> */}
-				<div className='project-sub' id='bite-knights'>
-					<h4>Bite Knights</h4>
-					<p>
-						A fully fledged commerce website to order items,suggest menu,etc in Pure HTML & CSS.
-					</p>
-					<div className='view-projects'>
-                        <a
-							className='project-link-github'
-							href='https://github.com/Octaflick/bite-knights'>
 							View on Github
 							<img src={github_Logo} />
 						</a>

@@ -141,6 +141,18 @@ fieldset {
 	padding: 15px;
 	border-radius: 8px;
 }
+.archives-toggle {
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	font-size: 28px;
+}
+.archives-toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
 fieldset p,
 fieldset ul {
 	padding-left: 3%;
