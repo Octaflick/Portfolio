@@ -1,8 +1,36 @@
 import React, { useEffect, useMemo, useState } from "react";
+import leetcodeLogo from "../assets/leetcode.svg";
+import codeforcesLogo from "../assets/codeforces.svg";
+import githubLogo from "../assets/github.svg";
+
+const LEETCODE_ID = "VedantTapkir";
+const CODEFORCES_ID = "vedanttapkir";
+const GITHUB_ID = "OctaFlick";
+
+const PROFILES = {
+  leetcode: {
+    id: LEETCODE_ID,
+    profileUrl: `https://leetcode.com/u/${encodeURIComponent(LEETCODE_ID)}/`,
+    logo: leetcodeLogo,
+  },
+  codeforces: {
+    id: CODEFORCES_ID,
+    profileUrl: `https://codeforces.com/profile/${encodeURIComponent(CODEFORCES_ID)}`,
+    submissionsUrl: `https://codeforces.com/submissions/${encodeURIComponent(CODEFORCES_ID)}`,
+    logo: codeforcesLogo,
+  },
+  github: {
+    id: GITHUB_ID,
+    profileUrl: `https://github.com/${encodeURIComponent(GITHUB_ID)}`,
+    logo: githubLogo,
+  },
+};
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const LEETCODE_API_BASE_URL = "https://leetcode-api-faisalshohag.vercel.app";
+const CODEFORCES_API_BASE_URL = "https://codeforces.com/api/user.status";
+const GITHUB_API_BASE_URL = "https://github-contributions-api.jogruber.de/v4";
 
 function getDateKey(date) {
   const year = date.getFullYear();
@@ -72,6 +100,20 @@ function buildCodeforcesCounts(
   }, new Map());
 }
 
+function parseGithubContributions(contributions) {
+  if (!Array.isArray(contributions)) return new Map();
+
+  return contributions.reduce((counts, contribution) => {
+    if (!contribution?.date) {
+      return counts;
+    }
+
+    counts.set(contribution.date, Number(contribution.count) || 0);
+
+    return counts;
+  }, new Map());
+}
+
 function getContributionLevel(count) {
   if (count === 0) return 0;
   if (count < 3) return 1;
@@ -83,6 +125,7 @@ function getContributionLevel(count) {
 function buildContributionWeeks({
   leetcodeCalendar,
   codeforcesSubmissions,
+  githubContributions,
   acceptedOnly,
 }) {
   const today = new Date();
@@ -98,9 +141,11 @@ function buildContributionWeeks({
     firstVisibleDay,
     today,
   });
+  const githubCounts = parseGithubContributions(githubContributions);
   const weeks = [];
   let leetcodeTotal = 0;
   let codeforcesTotal = 0;
+  let githubTotal = 0;
   let week = [];
 
   for (
@@ -112,15 +157,18 @@ function buildContributionWeeks({
     const dateKey = getDateKey(date);
     const leetcodeCount = leetcodeCounts.get(dateKey) || 0;
     const codeforcesCount = codeforcesCounts.get(dateKey) || 0;
-    const count = leetcodeCount + codeforcesCount;
+    const githubCount = githubCounts.get(dateKey) || 0;
+    const count = leetcodeCount + codeforcesCount + githubCount;
 
     leetcodeTotal += leetcodeCount;
     codeforcesTotal += codeforcesCount;
+    githubTotal += githubCount;
     week.push({
       date: dateKey,
       count,
       leetcodeCount,
       codeforcesCount,
+      githubCount,
       level: getContributionLevel(count),
     });
 
@@ -138,7 +186,8 @@ function buildContributionWeeks({
     weeks,
     leetcodeTotal,
     codeforcesTotal,
-    totalSubmissions: leetcodeTotal + codeforcesTotal,
+    githubTotal,
+    totalContributions: leetcodeTotal + codeforcesTotal + githubTotal,
   };
 }
 
@@ -163,7 +212,7 @@ async function fetchLeetcodeCalendar(user, signal) {
 
 async function fetchCodeforcesSubmissions(user, count, signal) {
   const response = await fetch(
-    `https://codeforces.com/api/user.status?handle=${encodeURIComponent(
+    `${CODEFORCES_API_BASE_URL}?handle=${encodeURIComponent(
       user,
     )}&from=1&count=${count}`,
     { signal },
@@ -182,44 +231,87 @@ async function fetchCodeforcesSubmissions(user, count, signal) {
   return data.result || [];
 }
 
+async function fetchGithubContributions(user, signal) {
+  const response = await fetch(
+    `${GITHUB_API_BASE_URL}/${encodeURIComponent(user)}?y=last`,
+    { signal },
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch GitHub contributions");
+  }
+
+  const data = await response.json();
+
+  if (!Array.isArray(data?.contributions)) {
+    throw new Error("GitHub user was not found");
+  }
+
+  return data.contributions;
+}
+
 export default function CombinedCodingContributionGraph({
   className = "",
-  leetcodeUser = "VedantTapkir",
-  codeforcesUser = "vedanttapkir",
+  leetcodeUser = PROFILES.leetcode.id,
+  codeforcesUser = PROFILES.codeforces.id,
+  githubUser = PROFILES.github.id,
   codeforcesCount = 10000,
   acceptedOnly = false,
 }) {
   const [leetcodeCalendar, setLeetcodeCalendar] = useState(null);
   const [codeforcesSubmissions, setCodeforcesSubmissions] = useState([]);
+  const [githubContributions, setGithubContributions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const leetcodeProfileUrl =
+    leetcodeUser === PROFILES.leetcode.id
+      ? PROFILES.leetcode.profileUrl
+      : `https://leetcode.com/u/${encodeURIComponent(leetcodeUser)}/`;
+  const codeforcesProfileUrl =
+    codeforcesUser === PROFILES.codeforces.id
+      ? PROFILES.codeforces.profileUrl
+      : `https://codeforces.com/profile/${encodeURIComponent(codeforcesUser)}`;
+  const codeforcesSubmissionsUrl =
+    codeforcesUser === PROFILES.codeforces.id
+      ? PROFILES.codeforces.submissionsUrl
+      : `https://codeforces.com/submissions/${encodeURIComponent(codeforcesUser)}`;
+  const githubProfileUrl =
+    githubUser === PROFILES.github.id
+      ? PROFILES.github.profileUrl
+      : `https://github.com/${encodeURIComponent(githubUser)}`;
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function fetchSubmissions() {
+    async function fetchActivity() {
       try {
         setLoading(true);
         setError(null);
 
-        const [nextLeetcodeCalendar, nextCodeforcesSubmissions] =
-          await Promise.all([
-            fetchLeetcodeCalendar(leetcodeUser, controller.signal),
-            fetchCodeforcesSubmissions(
-              codeforcesUser,
-              codeforcesCount,
-              controller.signal,
-            ),
-          ]);
+        const [
+          nextLeetcodeCalendar,
+          nextCodeforcesSubmissions,
+          nextGithubContributions,
+        ] = await Promise.all([
+          fetchLeetcodeCalendar(leetcodeUser, controller.signal),
+          fetchCodeforcesSubmissions(
+            codeforcesUser,
+            codeforcesCount,
+            controller.signal,
+          ),
+          fetchGithubContributions(githubUser, controller.signal),
+        ]);
 
         setLeetcodeCalendar(nextLeetcodeCalendar);
         setCodeforcesSubmissions(nextCodeforcesSubmissions);
+        setGithubContributions(nextGithubContributions);
       } catch (err) {
         if (err?.name === "AbortError") {
           return;
         }
 
-        console.error("Error fetching coding submissions:", err);
+        console.error("Error fetching activity:", err);
         setError(err instanceof Error ? err.message : "Unknown error");
       } finally {
         if (!controller.signal.aborted) {
@@ -228,19 +320,26 @@ export default function CombinedCodingContributionGraph({
       }
     }
 
-    fetchSubmissions();
+    fetchActivity();
 
     return () => controller.abort();
-  }, [acceptedOnly, codeforcesCount, codeforcesUser, leetcodeUser]);
+  }, [acceptedOnly, codeforcesCount, codeforcesUser, githubUser, leetcodeUser]);
 
-  const { totalSubmissions, leetcodeTotal, codeforcesTotal, weeks } = useMemo(
+  const {
+    totalContributions,
+    leetcodeTotal,
+    codeforcesTotal,
+    githubTotal,
+    weeks,
+  } = useMemo(
     () =>
       buildContributionWeeks({
         leetcodeCalendar,
         codeforcesSubmissions,
+        githubContributions,
         acceptedOnly,
       }),
-    [acceptedOnly, codeforcesSubmissions, leetcodeCalendar],
+    [acceptedOnly, codeforcesSubmissions, githubContributions, leetcodeCalendar],
   );
 
   const monthLabels = useMemo(() => {
@@ -297,11 +396,18 @@ export default function CombinedCodingContributionGraph({
   };
 
   const getTileLink = (day) => {
-    if (day.codeforcesCount > day.leetcodeCount) {
-      return `https://codeforces.com/submissions/${codeforcesUser}`;
+    if (
+      day.leetcodeCount >= day.codeforcesCount &&
+      day.leetcodeCount >= day.githubCount
+    ) {
+      return leetcodeProfileUrl;
     }
 
-    return `https://leetcode.com/u/${leetcodeUser}/`;
+    if (day.codeforcesCount >= day.githubCount) {
+      return codeforcesSubmissionsUrl;
+    }
+
+    return `${githubProfileUrl}?tab=overview&from=${day.date}&to=${day.date}`;
   };
 
   if (loading) {
@@ -310,7 +416,9 @@ export default function CombinedCodingContributionGraph({
         className={`rounded-2xl p-6 shadow-2xl border border-gray-800 relative backdrop-blur-sm ${className}`}
       >
         <div className="flex items-center justify-center h-[200px]">
-          <div className="text-amber-50/80">Loading coding activity...</div>
+          <div className="text-amber-50/80">
+            Loading coding &amp; GitHub activity...
+          </div>
         </div>
       </div>
     );
@@ -323,7 +431,7 @@ export default function CombinedCodingContributionGraph({
       >
         <div className="flex items-center justify-center h-[200px]">
           <div className="text-amber-50/80">
-            Unable to load coding submissions
+            Unable to load coding &amp; GitHub contributions
           </div>
         </div>
       </div>
@@ -337,31 +445,43 @@ export default function CombinedCodingContributionGraph({
           <div>
             <h3 className="text-xl md:text-lg font-light">
               <span className="font-semibold">
-                {totalSubmissions.toLocaleString()}
+                {totalContributions.toLocaleString()}
               </span>{" "}
-              coding submissions in the last year
+              coding &amp; GitHub contributions in the last year
             </h3>
             <div className="mt-1 text-xs text-amber-50/70">
               LeetCode {leetcodeTotal.toLocaleString()} | Codeforces{" "}
-              {codeforcesTotal.toLocaleString()}
+              {codeforcesTotal.toLocaleString()} | GitHub{" "}
+              {githubTotal.toLocaleString()}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <a
-              href={`https://leetcode.com/u/${leetcodeUser}/`}
+              href={leetcodeProfileUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-amber-50/70 hover:text-amber-50 transition-colors"
+              className="project-link-live text-amber-50/70 hover:text-amber-50 transition-colors"
             >
               @{leetcodeUser}
+              <img src={PROFILES.leetcode.logo} alt="LeetCode" />
             </a>
             <a
-              href={`https://codeforces.com/profile/${codeforcesUser}`}
+              href={codeforcesProfileUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-amber-50/70 hover:text-amber-50 transition-colors"
+              className="project-link-live text-amber-50/70 hover:text-amber-50 transition-colors"
             >
               @{codeforcesUser}
+              <img src={PROFILES.codeforces.logo} alt="Codeforces" />
+            </a>
+            <a
+              href={githubProfileUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="project-link-live text-amber-50/70 hover:text-amber-50 transition-colors"
+            >
+              @{githubUser}
+              <img src={PROFILES.github.logo} alt="GitHub" />
             </a>
           </div>
         </div>
@@ -404,8 +524,8 @@ export default function CombinedCodingContributionGraph({
                         className={`block w-[13px] h-[13px] rounded-sm ${getLevelColor(
                           day.level,
                         )} hover:ring-1 hover:ring-amber-50/50 transition-all cursor-pointer`}
-                        title={`${day.count} submissions on ${day.date} | LeetCode ${day.leetcodeCount}, Codeforces ${day.codeforcesCount}`}
-                        aria-label={`${day.count} coding submissions on ${day.date}`}
+                        title={`${day.count} contributions on ${day.date} | LeetCode ${day.leetcodeCount}, Codeforces ${day.codeforcesCount}, GitHub ${day.githubCount}`}
+                        aria-label={`${day.count} contributions on ${day.date} (LeetCode ${day.leetcodeCount}, Codeforces ${day.codeforcesCount}, GitHub ${day.githubCount})`}
                       />
                     ))}
                   </div>
