@@ -1,5 +1,6 @@
 import github_Logo from "../assets/github.svg";
 import npmLogo from "../assets/npm.svg"
+import webLogo from "../assets/web.svg"
 
 export default function Projects() {
 	return (
@@ -7,9 +8,15 @@ export default function Projects() {
 			<fieldset>
 				<h3>Projects</h3>
 				<div className='project-sub' id='textpress'>
-					<h4>TextPress <strong>(WIP)</strong></h4>
-					<p>A CLI-based file compression tool built with Python & C++, using hybrid of Huffman coding and LZ78 dictionary compression.</p>
+					<h4>TextPress</h4>
+					<p>A CLI-based file compression tool built with Python & C++ and published in WASM, using hybrid of Huffman coding and LZ78 dictionary compression.</p>
 					<div className='view-projects'>
+						<a
+							className='project-link-live'
+							href='https://textpress-web.onrender.com/'>
+							View Live
+							<img src={webLogo} /> 
+						</a>
 						<a
 							className='project-link-github'
 							href='https://github.com/Octaflick/TextPress'>
@@ -31,7 +38,8 @@ export default function Projects() {
 						<a
 							className='project-link-live'
 							href='https://campus-overflow.vercel.app/'>
-							View Live 
+							View Live
+							<img src={webLogo} /> 
 						</a>
 						<a
 							className='project-link-github'
@@ -48,7 +56,8 @@ export default function Projects() {
 						<a
 							className='project-link-live'
 							href='https://bash-n-bloom.himanshubuilds.in/'>
-							View Live 
+							View Live
+							<img src={webLogo} /> 
 						</a>
 						<a
 							className='project-link-github'

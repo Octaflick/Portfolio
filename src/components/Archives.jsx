@@ -1,5 +1,6 @@
 import { useState } from "react";
 import github_Logo from "../assets/github.svg";
+import webLogo from "../assets/web.svg";
 
 export default function Archives() {
 	const [isOpen, setIsOpen] = useState(false);
@@ -29,6 +30,7 @@ export default function Archives() {
 								className='project-link-live'
 								href='https://spendwise-frontend-iozh.onrender.com/'>
 								View Live
+								<img src={webLogo} /> 
 							</a>
 							<a
 								className='project-link-github'
@@ -49,6 +51,7 @@ export default function Archives() {
 								className='project-link-live'
 								href='https://portfolio-vedanttapkir.vercel.app/'>
 								View Live
+								<img src={webLogo} /> 
 							</a>
 							<a
 								className='project-link-github'
@@ -66,6 +69,7 @@ export default function Archives() {
 								className='project-link-live'
 								href='https://self-help-diary.vercel.app'>
 								View Live
+								<img src={webLogo} /> 
 							</a>
 							<a
 								className='project-link-github'

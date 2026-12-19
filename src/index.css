@@ -54,13 +54,15 @@ a:hover {
 	transform: translateY(-10%);
 	text-shadow: 1px 1px 10px rgba(0, 252, 202, 0.676);
 }
-a.project-link-github {
+a.project-link-github,
+a.project-link-live {
 	display: inline-flex;
 	align-items: center;
 	gap: 5px;
 	flex-direction: row;
 }
-a.project-link-github > img {
+a.project-link-github > img,
+a.project-link-live > img {
 	height: 1em;
 	width: 1em;
 	margin: 0;
