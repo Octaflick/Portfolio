@@ -94,6 +94,23 @@ export default function Archives() {
 							</a>
 						</div>
 					</div>
+					<div className='project-sub' id='slms'>
+					<h4>School Library Management System</h4>
+					<p>
+						Python based GUI Application. Stores data in excel sheets. Offers a
+						simple way to store records of book issues,student history,book
+						history,etc.
+					</p>
+					<div className='view-projects'>
+
+                         <a
+							className='project-link-github'
+							href='https://github.com/Octaflick/SLMS'>
+							View on Github
+							<img src={github_Logo} />
+						</a>
+					</div>
+				</div>
 				</div>
 			</fieldset>
 		</div>
